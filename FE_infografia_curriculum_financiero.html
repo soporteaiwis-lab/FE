@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Currículum Financiero - Fondo Esperanza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 30px;
+        }
+
+        /* Sección Fondo Esperanza */
+        .fondo-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .fondo-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .fondo-card p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* 3 Elementos */
+        .elementos {
+            display: grid;
+            gap: 15px;
+        }
+
+        .elemento {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .elemento h3 {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .elemento p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Estados de deuda */
+        .estados {
+            display: grid;
+            gap: 10px;
+        }
+
+        .estado {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .estado-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .verde { background-color: #10b981; }
+        .amarillo { background-color: #f59e0b; }
+        .naranja { background-color: #ff8c42; }
+        .rojo { background-color: #ef4444; }
+
+        .estado-text h4 {
+            font-size: 14px;
+            margin-bottom: 3px;
+            color: #333;
+        }
+
+        .estado-text p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Tarjeta de Avalista */
+        .avalista-card {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .avalista-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avalista-card p {
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        /* Consejos */
+        .consejo {
+            background: #f0fdf4;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #10b981;
+            margin-bottom: 12px;
+        }
+
+        .consejo h4 {
+            color: #10b981;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .consejo p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Botón de navegación */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-prev {
+            background: #e5e7eb;
+            color: #333;
+        }
+
+        .btn-next {
+            background: #667eea;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Indicador de página */
+        .page-indicator {
+            text-align: center;
+            color: white;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsivo */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        /* Tabla CMF */
+        .cmf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .cmf-table th {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .cmf-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cmf-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Recuadro importante */
+        .importante {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .importante h4 {
+            color: #f59e0b;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .importante p {
+            font-size: 13px;
+            color: #78350f;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Tu Dinero & Tu Responsabilidad</h1>
+            <p>Aprende a cuidar tu currículum financiero</p>
+        </header>
+
+        <!-- PÁGINA 1: ¿Qué es Fondo Esperanza? -->
+        <div id="page1" class="section">
+            <div class="section-title">
+                <span class="icon">🏦</span>
+                <span>¿Qué es Fondo Esperanza?</span>
+            </div>
+            
+            <div class="fondo-card">
+                <h3>Un Banco para Emprendedores</h3>
+                <p>Es un grupo de 18 a 25 personas (como un pequeño banco de amigos) que se juntan para tomar créditos y ayudarse mutuamente.</p>
+            </div>
+
+            <div class="elemento">
+                <h3>👥 Somos un Grupo</h3>
+                <p>Cada persona tiene su propio negocio o emprendimiento, pero todos se apoyan y se responden los unos por los otros.</p>
+            </div>
+
+            <div class="elemento">
+                <h3>💪 Coavalidad Solidaria</h3>
+                <p>Significa que si uno no paga, los otros tienen que ayudar. Todos son responsables del grupo.</p>
+            </div>
+
+            <div class="elemento">
+                <h3>📚 Apoyo Constante</h3>
+                <p>Se reúnen cada 15 días para revisar cómo va el negocio de cada uno y ayudarse a solucionar problemas.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="prevPage()">← Anterior</button>
+                <button class="btn-next" onclick="nextPage()">Siguiente →</button>
+            </div>
+            <div class="page-indicator">Página 1 de 6</div>
+        </div>
+
+        <!-- PÁGINA 2: Los 3 Elementos Clave -->
+        <div id="page2" class="section hidden">
+            <div class="section-title">
+                <span class="icon">📋</span>
+                <span>Los 3 Elementos de tu Currículum</span>
+            </div>
+
+            <div class="importante">
+                <h4>⚡ ¿QUÉ ES EL CURRÍCULUM FINANCIERO?</h4>
+                <p>Es tu "hoja de vida" ante los bancos. Muestra cómo te comportas con el dinero y si cumples tus promesas.</p>
+            </div>
+
+            <div class="elementos">
+                <div class="elemento">
+                    <h3>1️⃣ ¿CUÁNTO DEBO?</h3>
+                    <p><strong>Tus deudas:</strong> tarjeta de crédito, crédito hipotecario, Fondo Esperanza, etc.</p>
+                    <p style="margin-top: 8px; font-size: 12px; color: #667eea;">El banco necesita saber exactamente cuánto dinero debes.</p>
+                </div>
+
+                <div class="elemento">
+                    <h3>2️⃣ ¿CÓMO PAGO?</h3>
+                    <p><strong>Tu comportamiento:</strong> Pagas a tiempo, con atrasos, o muchos atrasos.</p>
+                    <p style="margin-top: 8px; font-size: 12px; color: #667eea;">Esto es lo MÁS IMPORTANTE. Los bancos valoran mucho esto.</p>
+                </div>
+
+                <div class="elemento">
+                    <h3>3️⃣ ¿POR QUIÉN RESPONDO?</h3>
+                    <p><strong>Tu responsabilidad:</strong> ¿Es tu deuda personal o eres avalista de otros?</p>
+                    <p style="margin-top: 8px; font-size: 12px; color: #667eea;">En Fondo Esperanza: ¡Eres responsable de TODOS!</p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="prevPage()">← Anterior</button>
+                <button class="btn-next" onclick="nextPage()">Siguiente →</button>
+            </div>
+            <div class="page-indicator">Página 2 de 6</div>
+        </div>
+
+        <!-- PÁGINA 3: Cómo te ve el Banco -->
+        <div id="page3" class="section hidden">
+            <div class="section-title">
+                <span class="icon">👁️</span>
+                <span>¿Cómo te ve el Banco?</span>
+            </div>
+
+            <div class="fondo-card">
+                <h3>⭐ Tu Perfil Financiero es como una Estrella</h3>
+                <p>Cada vez que PAGAS A TIEMPO, ganas una estrella. Cada vez que te ATRASAS, pierdes una.</p>
+            </div>
+
+            <div class="elemento">
+                <h3>✅ BUEN PERFIL = PUERTA ABIERTA</h3>
+                <p>Si pagas siempre a tiempo:</p>
+                <ul style="margin-left: 20px; margin-top: 8px; font-size: 13px;">
+                    <li>Te aprueban más créditos</li>
+                    <li>Te dan montos más grandes</li>
+                    <li>Te ofrecen mejores condiciones</li>
+                    <li>Los bancos te buscan con ofertas</li>
+                </ul>
+            </div>
+
+            <div class="elemento" style="border-left-color: #ef4444;">
+                <h3>❌ MALO PERFIL = PUERTA CERRADA</h3>
+                <p>Si tienes atrasos:</p>
+                <ul style="margin-left: 20px; margin-top: 8px; font-size: 13px;">
+                    <li>Los bancos te cierran las puertas</li>
+                    <li>No te aprueban créditos</li>
+                    <li>No te ofrecen nada</li>
+                    <li>Algunos ni te evalúan</li>
+                </ul>
+            </div>
+
+            <div class="importante">
+                <h4>💡 UN RETRASO PEQUEÑO = GRAN DAÑO</h4>
+                <p>Incluso 1 día de atraso afecta tu currículum. Un atraso de hace un año TODAVÍA te perjudica hoy.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="prevPage()">← Anterior</button>
+                <button class="btn-next" onclick="nextPage()">Siguiente →</button>
+            </div>
+            <div class="page-indicator">Página 3 de 6</div>
+        </div>
+
+        <!-- PÁGINA 4: Estados de Deuda -->
+        <div id="page4" class="section hidden">
+            <div class="section-title">
+                <span class="icon">🎨</span>
+                <span>Los Colores de tu Deuda</span>
+            </div>
+
+            <div class="importante">
+                <h4>📱 CMF - Comisión del Mercado Financiero</h4>
+                <p>En internet puedes ver el color de tu deuda en: <strong>cmf.cl</strong> con tu RUT y clave única.</p>
+            </div>
+
+            <div class="estados">
+                <div class="estado">
+                    <div class="estado-color verde"></div>
+                    <div class="estado-text">
+                        <h4>🟢 VERDE = TODO BIEN ✓</h4>
+                        <p>Pagas a tiempo. Deuda vigente y al día. Los bancos te aman.</p>
+                    </div>
+                </div>
+
+                <div class="estado">
+                    <div class="estado-color amarillo"></div>
+                    <div class="estado-text">
+                        <h4>🟡 AMARILLO = ¡CUIDADO!</h4>
+                        <p>Atraso de 30 a 59 días. Empieza a crecer con intereses.</p>
+                    </div>
+                </div>
+
+                <div class="estado">
+                    <div class="estado-color naranja"></div>
+                    <div class="estado-text">
+                        <h4>🟠 NARANJA = MÁS GRAVE</h4>
+                        <p>Atraso de 60 a 89 días. Tu deuda sube mucho.</p>
+                    </div>
+                </div>
+
+                <div class="estado">
+                    <div class="estado-color rojo"></div>
+                    <div class="estado-text">
+                        <h4>🔴 ROJO = ALERTA MÁXIMA</h4>
+                        <p>Atraso de 90+ días (más de 3 meses). Situación crítica.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="elemento">
+                <h3>⚠️ Los Intereses NO PARAN</h3>
+                <p>Por ejemplo: Debes $5 millones. No pagas 3 años. Ahora debes $14 millones (con intereses y mora).</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="prevPage()">← Anterior</button>
+                <button class="btn-next" onclick="nextPage()">Siguiente →</button>
+            </div>
+            <div class="page-indicator">Página 4 de 6</div>
+        </div>
+
+        <!-- PÁGINA 5: Tu Responsabilidad como Avalista -->
+        <div id="page5" class="section hidden">
+            <div class="section-title">
+                <span class="icon">⚖️</span>
+                <span>Tu Responsabilidad en Fondo Esperanza</span>
+            </div>
+
+            <div class="avalista-card">
+                <h3>🚨 ESTO ES MUY IMPORTANTE 🚨</h3>
+                <p><strong>Como avalista solidario, eres responsable LEGALMENTE de TODA la deuda del grupo.</strong></p>
+            </div>
+
+            <div class="elemento" style="border-left-color: #ff6b6b;">
+                <h3>❌ RIESGO: Un miembro no paga</h3>
+                <p>Si uno de tus 24 compañeros no paga su cuota:</p>
+                <ul style="margin-left: 20px; margin-top: 8px; font-size: 13px;">
+                    <li>Tu currículum se daña</li>
+                    <li>Te aparece el atraso a TI</li>
+                    <li>Pierdes tus estrellas</li>
+                    <li>Aunque hayas pagado perfectamente, ¡el grupo te perjudica!</li>
+                </ul>
+            </div>
+
+            <div class="elemento">
+                <h3>💼 DEUDA INDIRECTA vs DEUDA DIRECTA</h3>
+                <p><strong>Deuda Directa:</strong> Tu crédito personal. Ej: $100.000 que pides tú.</p>
+                <p style="margin-top: 8px;"><strong>Deuda Indirecta:</strong> La deuda TOTAL del grupo. Ej: Si el grupo pidió $2.400.000, TÚ eres responsable de esos $2.400.000.</p>
+            </div>
+
+            <div class="importante">
+                <h4>⚡ ¿POR QUÉ FUNCIONA FONDO ESPERANZA?</h4>
+                <p>Porque el grupo se cuida mutuamente. Si alguien tiene problemas, los otros lo ayudan. Por eso es importante elegir buenos compañeros y ser un buen compañero.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="prevPage()">← Anterior</button>
+                <button class="btn-next" onclick="nextPage()">Siguiente →</button>
+            </div>
+            <div class="page-indicator">Página 5 de 6</div>
+        </div>
+
+        <!-- PÁGINA 6: Consejos Finales -->
+        <div id="page6" class="section hidden">
+            <div class="section-title">
+                <span class="icon">✨</span>
+                <span>7 Consejos para Mantenerte en VERDE</span>
+            </div>
+
+            <div class="consejo">
+                <h4>1️⃣ ANOTA TODO</h4>
+                <p>Como una abuelita sabia: Escribe en un cuaderno todos tus gastos, ingresos y deudas. Así sabes exactamente qué tienes.</p>
+            </div>
+
+            <div class="consejo">
+                <h4>2️⃣ PRIORIZA TUS PAGOS</h4>
+                <p>Casa (dividendo) > Fondo Esperanza > Otros. Lo más importante primero. No al revés.</p>
+            </div>
+
+            <div class="consejo">
+                <h4>3️⃣ CUIDADO CON LOS "GASTOS HORMIGA"</h4>
+                <p>Un jugo aquí, una polera en oferta allá... Se suma sin que lo notes. Antes de comprar, pregunta: "¿Lo necesito AHORA?"</p>
+            </div>
+
+            <div class="consejo">
+                <h4>4️⃣ DEJA UN "POZO DE EMERGENCIA"</h4>
+                <p>Guarda un poco de dinero "solo para emergencias". Los hijos se enferman, los accidentes pasan.</p>
+            </div>
+
+            <div class="consejo">
+                <h4>5️⃣ PAGA SIEMPRE A TIEMPO (mejor: antes)</h4>
+                <p>Pagas con 1 semana o 15 días de anticipación = Tu currículum BRILLA. Los bancos lo ven.</p>
+            </div>
+
+            <div class="consejo">
+                <h4>6️⃣ NO TE SOBREENDEUDES</h4>
+                <p>Aunque haya créditos fáciles, NO tomes más de lo que necesitas. Es tentador, pero después sufres.</p>
+            </div>
+
+            <div class="consejo">
+                <h4>7️⃣ REVISA TU DEUDA EN LA CMF</h4>
+                <p>Entra a cmf.cl y busca tus deudas. Verifica que TODO esté en verde. Si hay atrasos, actúa rápido.</p>
+            </div>
+
+            <div class="importante">
+                <h4>🎯 RECUERDA</h4>
+                <p>Tu currículum financiero es tu patrimonio más valioso. Cuidarlo es cuidar tu futuro y el de tu familia. ¡Tú puedes!</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="prevPage()">← Anterior</button>
+                <button class="btn-next" style="opacity: 0.5; cursor: default;">FIN ✓</button>
+            </div>
+            <div class="page-indicator">Página 6 de 6</div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 6;
+
+        function showPage(page) {
+            // Ocultar todas las páginas
+            for (let i = 1; i <= totalPages; i++) {
+                const element = document.getElementById(`page${i}`);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            }
+            // Mostrar la página actual
+            const currentPageElement = document.getElementById(`page${page}`);
+            if (currentPageElement) {
+                currentPageElement.classList.remove('hidden');
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Mostrar primera página al cargar
+        showPage(1);
+    </script>
+</body>
+</html>
